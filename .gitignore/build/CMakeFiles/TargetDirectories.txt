@@ -1,3 +1,0 @@
-/home/admin/Documents/Desktop/sysnav/build/CMakeFiles/sysnav.dir
-/home/admin/Documents/Desktop/sysnav/build/CMakeFiles/edit_cache.dir
-/home/admin/Documents/Desktop/sysnav/build/CMakeFiles/rebuild_cache.dir
