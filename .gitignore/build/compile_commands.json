@@ -1,0 +1,50 @@
+[
+{
+  "directory": "/home/admin/Documents/Desktop/sysnav/build",
+  "command": "/usr/bin/cc -D_GNU_SOURCE -I/home/admin/Documents/Desktop/sysnav/include -I/home/admin/Documents/Desktop/sysnav/src -g -std=gnu17 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wformat-security -Wnull-dereference -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/sysnav.dir/main.c.o -c /home/admin/Documents/Desktop/sysnav/main.c",
+  "file": "/home/admin/Documents/Desktop/sysnav/main.c",
+  "output": "CMakeFiles/sysnav.dir/main.c.o"
+},
+{
+  "directory": "/home/admin/Documents/Desktop/sysnav/build",
+  "command": "/usr/bin/cc -D_GNU_SOURCE -I/home/admin/Documents/Desktop/sysnav/include -I/home/admin/Documents/Desktop/sysnav/src -g -std=gnu17 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wformat-security -Wnull-dereference -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/sysnav.dir/src/sig.c.o -c /home/admin/Documents/Desktop/sysnav/src/sig.c",
+  "file": "/home/admin/Documents/Desktop/sysnav/src/sig.c",
+  "output": "CMakeFiles/sysnav.dir/src/sig.c.o"
+},
+{
+  "directory": "/home/admin/Documents/Desktop/sysnav/build",
+  "command": "/usr/bin/cc -D_GNU_SOURCE -I/home/admin/Documents/Desktop/sysnav/include -I/home/admin/Documents/Desktop/sysnav/src -g -std=gnu17 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wformat-security -Wnull-dereference -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/sysnav.dir/src/term.c.o -c /home/admin/Documents/Desktop/sysnav/src/term.c",
+  "file": "/home/admin/Documents/Desktop/sysnav/src/term.c",
+  "output": "CMakeFiles/sysnav.dir/src/term.c.o"
+},
+{
+  "directory": "/home/admin/Documents/Desktop/sysnav/build",
+  "command": "/usr/bin/cc -D_GNU_SOURCE -I/home/admin/Documents/Desktop/sysnav/include -I/home/admin/Documents/Desktop/sysnav/src -g -std=gnu17 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wformat-security -Wnull-dereference -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/sysnav.dir/src/keymap.c.o -c /home/admin/Documents/Desktop/sysnav/src/keymap.c",
+  "file": "/home/admin/Documents/Desktop/sysnav/src/keymap.c",
+  "output": "CMakeFiles/sysnav.dir/src/keymap.c.o"
+},
+{
+  "directory": "/home/admin/Documents/Desktop/sysnav/build",
+  "command": "/usr/bin/cc -D_GNU_SOURCE -I/home/admin/Documents/Desktop/sysnav/include -I/home/admin/Documents/Desktop/sysnav/src -g -std=gnu17 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wformat-security -Wnull-dereference -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/sysnav.dir/src/t_layout.c.o -c /home/admin/Documents/Desktop/sysnav/src/t_layout.c",
+  "file": "/home/admin/Documents/Desktop/sysnav/src/t_layout.c",
+  "output": "CMakeFiles/sysnav.dir/src/t_layout.c.o"
+},
+{
+  "directory": "/home/admin/Documents/Desktop/sysnav/build",
+  "command": "/usr/bin/cc -D_GNU_SOURCE -I/home/admin/Documents/Desktop/sysnav/include -I/home/admin/Documents/Desktop/sysnav/src -g -std=gnu17 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wformat-security -Wnull-dereference -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/sysnav.dir/src/fsd.c.o -c /home/admin/Documents/Desktop/sysnav/src/fsd.c",
+  "file": "/home/admin/Documents/Desktop/sysnav/src/fsd.c",
+  "output": "CMakeFiles/sysnav.dir/src/fsd.c.o"
+},
+{
+  "directory": "/home/admin/Documents/Desktop/sysnav/build",
+  "command": "/usr/bin/cc -D_GNU_SOURCE -I/home/admin/Documents/Desktop/sysnav/include -I/home/admin/Documents/Desktop/sysnav/src -g -std=gnu17 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wformat-security -Wnull-dereference -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/sysnav.dir/src/drawing_fsd.c.o -c /home/admin/Documents/Desktop/sysnav/src/drawing_fsd.c",
+  "file": "/home/admin/Documents/Desktop/sysnav/src/drawing_fsd.c",
+  "output": "CMakeFiles/sysnav.dir/src/drawing_fsd.c.o"
+},
+{
+  "directory": "/home/admin/Documents/Desktop/sysnav/build",
+  "command": "/usr/bin/cc -D_GNU_SOURCE -I/home/admin/Documents/Desktop/sysnav/include -I/home/admin/Documents/Desktop/sysnav/src -g -std=gnu17 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wformat-security -Wnull-dereference -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/sysnav.dir/src/error.c.o -c /home/admin/Documents/Desktop/sysnav/src/error.c",
+  "file": "/home/admin/Documents/Desktop/sysnav/src/error.c",
+  "output": "CMakeFiles/sysnav.dir/src/error.c.o"
+}
+]

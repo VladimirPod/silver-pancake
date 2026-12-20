@@ -1,0 +1,41 @@
+{
+    "files.insertFinalNewline": true,
+        "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}/build",
+        "--background-index",
+        "--clang-tidy",
+        "--header-insertion=never",
+        
+    ],
+
+    
+    "editor.formatOnSave": true,
+
+        
+    "C_Cpp.formatting": "disabled",
+    "C_Cpp.intelliSenseEngine": "disabled",
+    
+    
+    "[c]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    },
+    "[cpp]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    },
+    "editor.tokenColorCustomizations": {
+    "textMateRules": [
+        {
+            "scope": "comment",
+            "settings": {
+                "foreground": "#7b7a7a",
+                "fontStyle": "italic bold"
+            }
+        }
+    ]
+    },
+
+    "C_Cpp.clang_format_style": "file",
+    "C_Cpp.clang_format_path": "/usr/bin/clang-format",
+    "C_Cpp.autocomplete": "disabled",
+    "C_Cpp.clang_format_fallbackStyle": "Google"
+}
