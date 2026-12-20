@@ -4,7 +4,7 @@ project(sysnav)
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-# Автоматическая генерация compile_commands.json для clang-tidy и LSP/IDE
+# Automatic generation of compile_commands.json for clang-tidy and LSP/IDE
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 
