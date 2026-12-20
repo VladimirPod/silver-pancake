@@ -6,6 +6,7 @@
 
 //--------------file.h--------------->
 
+#include "file_nav.h"
 #include "keymap.h"
 #include "sig.h"
 #include "t_layout.h"
@@ -18,13 +19,15 @@ int main(int argc, char **argv) {
   (void)argv;
   init_signal();
   enable_raw_mode_trm();
-  render_ui();
 
-  
+  FilesNavState state = {0};
+  files_nav_init(&state, "/");
+  render_ui(&state);
+
   while (keep_running) {
     if (need_resize) {
       need_resize = 0;
-      render_ui();
+      render_ui(&state);
     }
 
     int key = read_keymap(STDIN_FILENO);
@@ -34,6 +37,9 @@ int main(int argc, char **argv) {
     if (key == 'q' || key == KEY_ESC) {
       tcflush(STDIN_FILENO, TCIFLUSH);
       break;
+    }
+    if (files_nav_handle_key(&state, key)) {
+      render_ui(&state);
     }
   }
 

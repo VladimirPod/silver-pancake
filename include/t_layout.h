@@ -3,7 +3,7 @@
 #pragma once
 #include <unistd.h>
 
-
+#include "file_nav.h"
 
 typedef struct {
   unsigned short rows;
@@ -28,6 +28,6 @@ typedef struct {
 void buf_append(ScreenBuf *sbf, const char *fmt, ...);
 void render_border_trm(char *array, size_t array_length, const char *text,
                        TrmSize tsize, TrmStyle tstyle);
-void render_ui(void);
+void render_ui(FilesNavState *state);
 
 #endif

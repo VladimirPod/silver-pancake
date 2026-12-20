@@ -1,4 +1,4 @@
-//fsd.c
+// fsd.c
 #define _DEFAULT_SOURCE
 #define _POSIX_C_SOURCE 200809L
 #include <dirent.h>
@@ -12,8 +12,8 @@
 
 //<--- file.h --->
 
-#include "fsd.h"
 #include "error.h"
+#include "fsd.h"
 
 //-------------------------------------------------------//
 static int compare_items(const void *a, const void *b) {
@@ -72,7 +72,7 @@ void load_directory(Directory *dlist, const char *path) {
   }
   closedir(dir);
   if (dlist->total_items > 1) {
-    qsort(dlist->entries, (size_t)dlist->total_items, sizeof(DirItem), compare_items);
-
+    qsort(dlist->entries, (size_t)dlist->total_items, sizeof(DirItem),
+          compare_items);
   }
 }

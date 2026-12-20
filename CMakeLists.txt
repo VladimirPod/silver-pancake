@@ -24,6 +24,7 @@ add_executable(${PROJECT_NAME}
     src/fsd.c
     src/drawing_fsd.c
     src/error.c
+    src/file_nav.c
     
     include/t_layout.h
     include/sig.h
@@ -32,6 +33,7 @@ add_executable(${PROJECT_NAME}
     include/fsd.h
     include/error.h
     include/drawing_fsd.h
+    include/file_nav.h
     
 )
 

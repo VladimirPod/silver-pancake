@@ -9,8 +9,8 @@
 #include <unistd.h>
 
 #include "drawing_fsd.h"
-#include "fsd.h"
 #include "t_layout.h"
+#include "file_nav.h"
 
 #define memfree(ptr)                                                           \
   do {                                                                         \
@@ -111,7 +111,7 @@ void render_border_trm(char *array, size_t array_length, const char *text,
   if (padding_needed < 0) {
     padding_needed = 0;
   }
-  tstyle.font_style = 3;
+  tstyle.font_style = 1;
   (void)snprintf(array, array_length, "│ \033[%d;%dm%s%-*s\033[0m │",
                  tstyle.font_style, tstyle.fg_color, clean_content,
                  padding_needed, "");
@@ -141,10 +141,9 @@ __attribute__((format(printf, 2, 3))) void buf_append(ScreenBuf *sbf,
 }
 
 //<---------RENDER UI ------------------------->
-void render_ui(void) {
+void render_ui(FilesNavState *state) {
   static unsigned short last_cols = 0;
   static unsigned short last_rows = 0;
-  Directory dlist = {0};
   TrmSize tsize = get_trm_size();
   int resized = (tsize.cols != last_cols || tsize.rows != last_rows);
   last_cols = tsize.cols;
@@ -183,10 +182,7 @@ void render_ui(void) {
   } else {
     buf_append(&sbf, "\033[H");
   }
-  //<----------- LOAD ***----------------->
-
-  load_directory(&dlist, "/");
-
+ 
   //<------------TOP SCREEN ***----------->
   buf_append(&sbf,
              " 🖥️  \033[7;36m🅂 🅈 🅂 🅃 🄴 🄼  🄽 🄰 🅅 🄸 🄶 🄰 🅃 🄾 🅁\033[0m\033[K\n");
@@ -199,7 +195,8 @@ void render_ui(void) {
 
   //<---- CONTENT ***--------------------->
 
-  drawing_fsd(&sbf, &dlist, 0, tsize);
+  drawing_fsd(&sbf, state, tsize);
+
 
   //<---- Bottom borrder ***-------------->
 
