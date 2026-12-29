@@ -50,14 +50,15 @@ static int check_is_dir(const char *dir_path, const struct dirent *entry) {
 //<----- LOAD DIRECTORIES------>
 
 void load_directory(Directory *dlist, const char *path) {
-  dlist->err_msg[0] = '\0';
-  dlist->total_items = 0;
 
   DIR *dir = opendir(path);
   if (dir == NULL) {
     d_syserr_msg(dlist, errno);
     return;
   }
+  
+  dlist->err_msg[0] = '\0';
+  dlist->total_items = 0;
 
   struct dirent *entry;
   while ((entry = readdir(dir)) != NULL && dlist->total_items < MAX_ITEMS) {

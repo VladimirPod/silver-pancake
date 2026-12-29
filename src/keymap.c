@@ -2,9 +2,12 @@
 #define _POSIX_C_SOURCE 200809L
 #include <errno.h>
 #include <poll.h>
+#include <stdio.h>
 #include <unistd.h>
 
 #include "keymap.h"
+
+
 
 //-----------------------READ_KEYMAP-----------------------------//
 int read_keymap(int fd) {
@@ -59,3 +62,5 @@ int read_keymap(int fd) {
   }
   return (unsigned char)symbol;
 }
+
+

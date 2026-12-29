@@ -9,8 +9,8 @@
 #include <unistd.h>
 
 #include "drawing_fsd.h"
-#include "t_layout.h"
 #include "file_nav.h"
+#include "t_layout.h"
 
 #define memfree(ptr)                                                           \
   do {                                                                         \
@@ -174,7 +174,7 @@ void render_ui(FilesNavState *state) {
   char line_style[4096];
 
   //<--- We freeze the terminal screen update for the duration of the frame
-  //recording.
+  // recording.
 
   buf_append(&sbf, "\033[?2026h");
   if (resized) {
@@ -182,10 +182,14 @@ void render_ui(FilesNavState *state) {
   } else {
     buf_append(&sbf, "\033[H");
   }
- 
+
   //<------------TOP SCREEN ***----------->
   buf_append(&sbf,
-             " 🖥️  \033[7;36m🅂 🅈 🅂 🅃 🄴 🄼  🄽 🄰 🅅 🄸 🄶 🄰 🅃 🄾 🅁\033[0m\033[K\n");
+             " 🖥️  \033[7;36m🅂 🅈 🅂 🅃 🄴 🄼  🄽 🄰 🅅 🄸 🄶 🄰 🅃 🄾 🅁 \033[0m\033[K");
+
+  buf_append(&sbf,
+             " 📀 \033[7;36m🄿 🄰 🅃 🄷 ❭❭❭\033[0m\033[7;33m %s \033[0m\033[K\n",
+             state->dlist.current_path);
 
   //<----- Top border ***------------>
 
@@ -197,7 +201,6 @@ void render_ui(FilesNavState *state) {
 
   drawing_fsd(&sbf, state, tsize);
 
-
   //<---- Bottom borrder ***-------------->
 
   render_border_trm(line_style, sizeof(line_style), "__BOTTOM_BORDER_", tsize,
@@ -205,18 +208,20 @@ void render_ui(FilesNavState *state) {
   buf_append(&sbf, "%s\n", line_style);
 
   //<---- Footer with navigation hints ***--------->
-
-  if (tsize.rows < 15 || tsize.cols < 72) {
+  if (state->dlist.err_msg[0] != '\0') {
+    buf_append(&sbf, " \033[1;31m%s\033[0m", state->dlist.err_msg);
+  } else if (tsize.rows < 15 || tsize.cols < 72) {
     buf_append(&sbf, " \033[1;31m [q] Выход\033[0m");
   } else {
     buf_append(&sbf, " \033[90m\033[7;36m[⬅ ⬆ ⬇ ➡] ɴᴀᴠɪɢᴀᴛɪᴏɴ | [ENTER] ᴏᴘᴇɴ | "
                      "[BACKSPACE] ʙᴀᴄᴋ | [q] ᴇxɪᴛ \033[0m");
   }
 
-  //<---- Delete everything below the cursor and unfreeze the frame output --->
-  buf_append(&sbf, "\033[J\033[?2026l");
 
-  //<---- FINALY RENDER ***-------------->
-  write(STDOUT_FILENO, screen_buffer, (size_t)(sbf.ptr - screen_buffer));
-  memfree(screen_buffer);
+//<---- Delete everything below the cursor and unfreeze the frame output --->
+buf_append(&sbf, "\033[J\033[?2026l");
+
+//<---- FINALY RENDER ***-------------->
+write(STDOUT_FILENO, screen_buffer, (size_t)(sbf.ptr - screen_buffer));
+memfree(screen_buffer);
 }
