@@ -100,9 +100,9 @@ bool back_selected_dir(FilesNavState *state) {
     }
   }
   load_directory(&state->dlist, state->dlist.current_path);
-  state->dlist.cursor = backup_cursor;
+  state->dlist.cursor = 0;
 
-  return false;
+  return true;
 }
 
 //<------------ ROUTING FUNCTION ---------->
